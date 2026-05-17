@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Literature Research AI - KIT</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- HIER IST DAS CSS (DESIGN) --- */
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: #334155;
+      --success: #10b981;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--card-bg);
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* Search Section */
+    .search-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button#searchBtn {
+      padding: 14px 24px;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button#searchBtn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Sources Grid */
+    .sources-container {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    .sources-container h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    .chip input {
+      accent-color: var(--accent);
+    }
+
+    /* Results Section */
+    .results-section {
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .ai-analysis-box {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .ai-analysis-box h3 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .tags span {
+      display: inline-block;
+      background-color: var(--border);
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .results-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .result-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+
+    .result-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .result-source {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      margin: 0 0 10px 0;
+      color: var(--text-main);
+    }
+
+    .result-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .result-abstract {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Loading Spinner */
+    .loader {
+      border: 4px solid var(--card-bg);
+      border-top: 4px solid var(--accent);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 40px auto;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🎓 Literature Research AI</div>
+    <div class="subtitle">KIT Student Project</div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Suchbereich -->
+    <section class="search-section">
+      <h1>Wissenschaftliche Literaturrecherche</h1>
+      <p class="intro">
+        Gib dein Forschungsthema ein. Unsere KI erweitert deine Suche automatisch und durchsucht ausgewählte akademische Datenbanken.
+      </p>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="query"
+          placeholder="z.B. Auswirkungen von KI auf systematische Reviews..."
+          onkeypress="handleEnter(event)"
+        />
+        <button onclick="searchLiterature()" id="searchBtn">
+          🔍 Suchen
+        </button>
+      </div>
+
+      <!-- Quellenauswahl -->
+      <div class="sources-container">
+        <h3>Datenquellen auswählen:</h3>
+        <div class="checkbox-grid">
+          <label class="chip"><input type="checkbox" name="source" value="scopus" checked /> Scopus</label>
+          <label class="chip"><input type="checkbox" name="source" value="ieee" checked /> IEEE Xplore</label>
+          <label class="chip"><input type="checkbox" name="source" value="wos" /> Web of Science</label>
+          <label class="chip"><input type="checkbox" name="source" value="sciencedirect" /> ScienceDirect</label>
+          <label class="chip"><input type="checkbox" name="source" value="acm" /> ACM Digital Library</label>
+          <label class="chip"><input type="checkbox" name="source" value="ais" /> AIS eLibrary</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ergebnisbereich -->
+    <section id="results-section" class="results-section" style="display:none;">
+      
+      <!-- KI Analyse Box -->
+      <div class="ai-analysis-box">
+        <h3>🤖 KI-Analyse der Anfrage</h3>
+        <div class="analysis-content">
+          <p><strong>Original:</strong> <span id="disp-original"></span></p>
+          <p><strong>Erweiterte Keywords:</strong> <span id="disp-keywords" class="tags"></span></p>
+        </div>
+      </div>
+
+      <!-- Treffer Liste -->
+      <h3>Gefundene Literatur (<span id="result-count">0</span>)</h3>
+      <div id="results-list" class="results-list">
+        <!-- Hier werden die Ergebnisse eingefügt -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Literature Research AI Project | KIT</p>
+  </footer>
+
+  <script>
+    /* --- HIER IST DAS JAVASCRIPT (LOGIK) --- */
+    function handleEnter(e) {
+      if (e.key === 'Enter') searchLiterature();
+    }
+
+    async function searchLiterature() {
+      const queryInput = document.getElementById("query");
+      const resultsSection = document.getElementById("results-section");
+      const resultsList = document.getElementById("results-list");
+      const resultCount = document.getElementById("result-count");
+      const searchBtn = document.getElementById("searchBtn");
+
+      const query = queryInput.value.trim();
+      
+      // Quellen sammeln
+      const selectedSources = Array.from(
+        document.querySelectorAll('input[name="source"]:checked')
+      ).map(input => input.value);
+
+      // Validierung
+      if (!query) {
+        alert("Bitte gib ein Forschungsthema ein.");
+        return;
+      }
+      if (selectedSources.length === 0) {
+        alert("Bitte wähle mindestens eine Datenquelle aus.");
+        return;
+      }
+
+      // UI Reset & Loading
+      resultsSection.style.display = "none";
+      searchBtn.disabled = true;
+      searchBtn.innerText = "KI analysiert...";
+      
+      // Ladeanimation einfügen
+      resultsList.innerHTML = '<div class="loader"></div>';
+      resultsSection.style.display = "block";
+
+      // Künstliche Verzögerung simulieren (damit es sich echt anfühlt)
+      await new Promise(r => setTimeout(r, 1500));
+
+      try {
+        // --- HIER IST DIE SIMULATION DES BACKENDS ---
+        
+        // 1. KI Query Expansion simulieren
+        const expandedKeywords = [
+          query,
+          `${query} systematic review`,
+          `${query} methodology`,
+          `impact of ${query} on research`
+        ];
+
+        // 2. Ergebnisse basierend auf Auswahl generieren
+        let mockResults = [];
+
+        if (selectedSources.includes("scopus")) {
+          mockResults.push({
+            source: "Scopus",
+            title: `AI-driven Analysis of "${query}"`,
+            authors: ["M. Mustermann", "A. Beispiel"],
+            year: 2024,
+            abstract: `Diese Studie untersucht die Auswirkungen von ${query} im Kontext moderner Informationssysteme. Ein systematischer Review zeigt signifikante Trends.`
+          });
+        }
+
+        if (selectedSources.includes("ieee")) {
+          mockResults.push({
+            source: "IEEE Xplore",
+            title: `Machine Learning Approaches for ${query}`,
+            authors: ["J. Doe", "S. Smith"],
+            year: 2023,
+            abstract: `Ein neuer Algorithmus zur Erkennung von Mustern bei ${query} wird vorgestellt. Die Ergebnisse zeigen eine Verbesserung der Genauigkeit um 15%.`
+          });
+        }
+
+        if (selectedSources.includes("wos")) {
+          mockResults.push({
+            source: "Web of Science",
+            title: `Global Trends in ${query} Research`,
+            authors: ["K. Müller"],
+            year: 2022,
+            abstract: `Eine bibliometrische Analyse von über 500 Papers zum Thema ${query}. Die Studie identifiziert Schlüsselautoren und Institutionen.`
+          });
+        }
+
+        if (selectedSources.includes("sciencedirect")) {
+          mockResults.push({
+            source: "ScienceDirect",
+            title: `Theoretical Foundations of ${query}`,
+            authors: ["L. Schmidt", "P. Weber"],
+            year: 2024,
+            abstract: `Dieses Paper legt die theoretischen Grundlagen für das Verständnis von ${query} in digitalen Ökosystemen dar.`
+          });
+        }
+
+        if (selectedSources.includes("acm")) {
+          mockResults.push({
+            source: "ACM Digital Library",
+            title: `User Experience in ${query} Systems`,
+            authors: ["R. Brown"],
+            year: 2023,
+            abstract: `Eine UX-Studie, die evaluiert, wie Forscher mit Systemen zur Suche nach ${query} interagieren.`
+          });
+        }
+
+        if (selectedSources.includes("ais")) {
+          mockResults.push({
+            source: "AIS eLibrary",
+            title: `Information Systems Perspectives on ${query}`,
+            authors: ["T. Anderson"],
+            year: 2022,
+            abstract: `Diskussion der strategischen Implikationen von ${query} für das Management von Informationssystemen.`
+          });
+        }
+
+        // --- ENDE SIMULATION ---
+
+        const data = {
+          query: query,
+          expanded_query: { keywords: expandedKeywords },
+          sources: selectedSources,
+          results: mockResults
+        };
+
+        // 1. KI-Analyse anzeigen
+        document.getElementById("disp-original").textContent = data.query;
+        
+        const keywordsContainer = document.getElementById("disp-keywords");
+        keywordsContainer.innerHTML = "";
+        
+        if (data.expanded_query && data.expanded_query.keywords) {
+          data.expanded_query.keywords.forEach(kw => {
+            const tag = document.createElement("span");
+            tag.textContent = kw;
+            keywordsContainer.appendChild(tag);
+          });
+        }
+
+        // 2. Ergebnisse anzeigen
+        resultCount.textContent = data.results.length;
+        resultsList.innerHTML = "";
+
+        if (data.results.length === 0) {
+          resultsList.innerHTML = "<p style='text-align:center; color:#94a3b8;'>Keine Treffer in den ausgewählten Datenbanken.</p>";
+        } else {
+          data.results.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "result-card";
+            
+            let sourceColor = "#3b82f6";
+            if(item.source.includes("IEEE")) sourceColor = "#f59e0b";
+            if(item.source.includes("Scopus")) sourceColor = "#10b981";
+            if(item.source.includes("Web")) sourceColor = "#8b5cf6";
+
+            card.innerHTML = `
+              <span class="result-source" style="color:${sourceColor}">${item.source}</span>
+              <h4 class="result-title">${item.title}</h4>
+              <div class="result-meta">
+                ${item.authors ? item.authors.join(", ") : "Unbekannte Autoren"} • ${item.year || "o.J."}
+              </div>
+              <p class="result-abstract">${item.abstract}</p>
+            `;
+            resultsList.appendChild(card);
+          });
+        }
+
+      } catch (error) {
+        console.error(error);
+        resultsList.innerHTML = `<p style="color:red">Ein unerwarteter Fehler ist aufgetreten.</p>`;
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.innerText = "🔍 Suchen";
+      }
+    }
+  </script>
+</body>
+</html>
